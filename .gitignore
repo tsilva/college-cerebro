@@ -1,0 +1,17 @@
+/.internal/
+/.venv/
+/reconstruction/results/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+.DS_Store
+Thumbs.db
+*.eml
+*.zip
+*.lol
+*.opt
+*.ncb
+*.plg
+*.exe
+*.obj
