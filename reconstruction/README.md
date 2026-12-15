@@ -10,6 +10,19 @@ Every source file here was written during the 2026 recovery. The [2005 files](..
 4. The bridge constructs the layers in the [2005 diagram](../original/materials/network.bmp). It replaces the draft constructor's layer sizes and Windows-specific random number scale with seeded, fan-scaled initialization. The original C++ classes still calculate activations, gradients and weight updates. See [RedeNeuronal::treinar](../original/cerebro-0.3.2/RedeNeuronal.cpp) and [Neuronio::ajustarPesos](../original/cerebro-0.3.2/Neuronio.cpp).
 5. [recognize.py](recognize.py) picks the highest of three sigmoid scores. The scores are uncalibrated. Every prediction chooses one label for the whole image. There is no camera interface, object localization or unknown class.
 
+## Reproduce the figure
+
+The [pipeline figure](pipeline.png) shows four examples from the 2026 photo model. From the repository root, train once and then render the figure. The optional `render` dependency is only needed for the second command.
+
+```sh
+uv run --locked --python 3.11 reconstruction/recognize.py train
+uv run --locked --group render --python 3.11 reconstruction/pipeline.py
+```
+
+The [renderer](pipeline.py) takes the intermediate arrays directly from [the preprocessing function](engine.py). The input column shows the RGB image after resizing. The next columns show equalized grayscale, the binary mask, Canny edges and the 80 × 60 map before normalization. The renderer verifies that the second threshold leaves these binary edges unchanged. The network receives the flattened, normalized map and returns three scores.
+
+The training examples are [aviao.bmp](../original/imagem/aviao.bmp) and [carro.bmp](../original/imagem/carro.bmp). The held-out examples are [HPIM1011.jpg](../original/materials/oranges/HPIM1011.jpg) and [aviao2.bmp](../original/imagem/aviao2.bmp). Their scores are checked against the saved test run. The four rows illustrate the steps. See the [complete photo results](../README.md#what-happened-with-the-photographs) for the full split.
+
 ## Train, reload and predict
 
 ```sh

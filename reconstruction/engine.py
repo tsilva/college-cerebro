@@ -56,14 +56,15 @@ def quiet_histogram():
         os.close(saved)
 
 
-def preprocess(dll, path):
+def preprocess(dll, path, *, trace=None):
     bgr = cv.imread(str(path), cv.IMREAD_COLOR)
     if bgr is None:
         raise ValueError(f'Cannot decode {path}')
-    return features(dll, bgr)
+    return features(dll, bgr, trace=trace)
 
 
-def features(dll, bgr):
+def features(dll, bgr, *, trace=None):
+    """Optionally expose the exact intermediate arrays used for this prediction."""
     rgb = cv.resize(cv.cvtColor(bgr, cv.COLOR_BGR2RGB), (320, 240), interpolation=cv.INTER_AREA)
     gray = np.empty((240, 320), np.uint8)
     with quiet_histogram():
@@ -89,7 +90,11 @@ def features(dll, bgr):
     norm = np.linalg.norm(pixels)
     if norm == 0:
         raise ValueError('The image has no detectable edges')
-    return pixels * 12 / norm
+    vector = pixels * 12 / norm
+    if trace is not None:
+        trace.update(rgb=rgb, gray=gray, mask=mask, edges=edges,
+                     binary=binary, reduced=reduced, threshold=threshold)
+    return vector
 
 
 class Network:

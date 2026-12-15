@@ -12,6 +12,14 @@ In 2005, João and I built a neural network from scratch for our college artific
 
 In 2026, I recovered the C++ source, an interim report and sample images from old email attachments. The final submission was missing. With help from Codex, I used the report to reconstruct the path from an image to a prediction, keeping the surviving code intact.
 
+## Follow a photo through the network
+
+![Four examples from the 2026 reconstruction. The network recognizes the airplane and car it trained on. It calls both unseen photos, an orange and a second airplane, orange.](reconstruction/pipeline.png)
+
+Compare the two airplanes. Both outlines survive edge detection, but the network calls the second one an orange. It only saw one airplane during training. Each bar shows an independent sigmoid score, so the three values can add up to more than one.
+
+[Reproduce the figure and inspect the stages](reconstruction/README.md#reproduce-the-figure)
+
 ## What came from which year?
 
 | [2005 · Recovered](original/) | [2026 · Reconstructed](reconstruction/) |
