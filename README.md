@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="original/materials/oranges/HPIM0909.jpg" width="180" alt="An orange on the floor, photographed for the 2005 project" />
+  <img src="logo.png" width="280" alt="Cérebro logo" />
   <br />
   <!-- repo-tagline:start -->
   <strong>🎓 Cérebro, a college neural network in C++ from 2005 🧠</strong>
