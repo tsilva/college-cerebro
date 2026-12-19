@@ -6,6 +6,10 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/college-cerebro/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%E2%80%933.12-blue" alt="Python 3.11–3.12" /></a>
+</p>
+
 **Tiago Silva and João Taborda · Artificial Intelligence · FEUP, University of Porto · Spring 2005**
 
 In 2005, João and I built a neural network from scratch for our college artificial intelligence class. Our assignment was to recognize simple objects in photographs. One of our test subjects was an orange, photographed around the house 112 times.
